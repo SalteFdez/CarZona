@@ -31,3 +31,14 @@ export function limitesDelMes(mes: string): { desde: string; hasta: string } {
   const ultimo = new Date(Date.UTC(anio, numero, 0)).getUTCDate();
   return { desde: `${mes}-01`, hasta: `${mes}-${ultimo}` };
 }
+
+export function sumarDias(dia: string, cantidad: number): string {
+  const fecha = new Date(`${dia}T00:00:00Z`);
+  fecha.setUTCDate(fecha.getUTCDate() + cantidad);
+  return fecha.toISOString().slice(0, 10);
+}
+
+// Los registros del taller empiezan en 2020 (lo mismo exige la base) y no hay días futuros.
+export function esDiaRegistrable(dia: unknown, hoy = hoyEnArgentina()): dia is string {
+  return typeof dia === "string" && esDia(dia) && dia >= "2020-01-01" && dia <= hoy;
+}

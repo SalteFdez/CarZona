@@ -21,6 +21,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 9 | Consultar el expediente de un cliente | Terminada | 2026-12-30 |
 | 10 | Generar comprobantes | Terminada | 2026-12-30 |
 | 11 | Registrar gastos y pagos a empleados | Terminada | 2026-12-30 |
+| 12 | Cerrar la caja del día | Terminada | 2026-12-30 |
 
 ---
 
@@ -273,3 +274,22 @@ Como empleado, quiero avisarle al cliente por WhatsApp con un mensaje ya escrito
 ### Fuera de alcance
 
 - Retirar el consentimiento y corregir el teléfono desde la app.
+
+---
+
+## #12 Cerrar la caja del día
+
+Como admin, quiero hacer el cierre de caja diario, para controlar lo que entró y salió.
+
+### Criterios de aceptación
+
+- [x] Dado un día con movimientos, cuando abro Caja, entonces veo lo que entró y salió por medio de pago, sin lo anulado.
+- [x] Dado el efectivo inicial y el contado, cuando cierro la caja, entonces se guardan los totales, el efectivo esperado y la diferencia.
+- [x] Dado un día cerrado, cuando cambia un movimiento, entonces veo un aviso y puedo volver a cerrarlo.
+
+### Decisiones
+
+- **Efectivo esperado:** inicial + entradas en efectivo - salidas en efectivo. El inicial sugerido es lo contado en el último cierre anterior.
+- **Un cierre por día:** volver a cerrar reemplaza al anterior, sin historial. No se cierran días futuros.
+- **No bloquea:** se puede seguir cobrando después del cierre; el sistema avisa.
+- **Pendientes:** se listan los días anteriores a hoy sin cerrar o que cambiaron.
