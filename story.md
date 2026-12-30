@@ -17,6 +17,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 5 | Seguir los servis en curso | Terminada | 2026-12-30 |
 | 7 | Cobrar y entregar | Terminada | 2026-12-30 |
 | 8 | Vender productos sueltos | Terminada | 2026-12-30 |
+| 9 | Consultar el expediente de un cliente | Terminada | 2026-12-30 |
 | 11 | Registrar gastos y pagos a empleados | Terminada | 2026-12-30 |
 
 ---
@@ -210,3 +211,19 @@ Como empleado, quiero cargar el pago y registrar la entrega, para cerrar el serv
 ### Fuera de alcance
 
 - Anular un cobro y dividirlo entre varios medios.
+
+---
+
+## #9 Consultar el expediente de un cliente
+
+Como empleado, quiero consultar el expediente de un cliente con sus vehículos y servis, para saber qué se le hizo a cada uno.
+
+### Criterios de aceptación
+
+- [x] Dado un cliente registrado, cuando lo busco por nombre o patente, entonces veo sus datos y todos sus vehículos.
+- [x] Dado un vehículo con servis, cuando abro el expediente, entonces veo cada servis con fecha, estado, mecánico, trabajos y total.
+- [x] Dado un vehículo con más de un cliente, cuando abro el expediente de uno, entonces no veo los servis que trajo la otra persona.
+
+### Fuera de alcance
+
+- Editar o borrar clientes, y agregarle otro vehículo a un cliente existente.

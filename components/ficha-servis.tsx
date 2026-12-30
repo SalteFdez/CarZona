@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatearFechaYHora } from "../lib/fechas";
 import type { EstadoServis, ResumenServis } from "../lib/servis";
 
@@ -14,7 +15,10 @@ export function FichaServis({ servis }: { servis: ResumenServis }) {
         <strong>{servis.patente}</strong> · {servis.marca} {servis.modelo}
       </p>
       <p>
-        {servis.clienteNombre} · {servis.clienteTelefono}
+        <Link href={`/clientes/${servis.clienteId}`} prefetch={false}>
+          {servis.clienteNombre}
+        </Link>{" "}
+        · {servis.clienteTelefono}
       </p>
       <p>
         Estado: <strong>{NOMBRE_ESTADO[servis.estado]}</strong>
