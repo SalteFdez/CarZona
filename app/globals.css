@@ -308,3 +308,13 @@ button:disabled {
 .anulado strong {
   text-decoration: line-through;
 }
+
+.aviso {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.aviso h2 {
+  font-size: 1.2rem;
+  margin: 8px 0;
+}

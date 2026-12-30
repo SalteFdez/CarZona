@@ -82,6 +82,15 @@ export function FormularioRegistro({ accion }: { accion: AccionRegistro }) {
           </p>
         ) : null}
 
+        <label className="consentimiento">
+          <input
+            name="consentimiento_whatsapp"
+            type="checkbox"
+            defaultChecked={valores.consentimientoWhatsapp}
+          />
+          <span>Acepta recibir avisos por WhatsApp (opcional)</span>
+        </label>
+
         <button type="submit">Guardar</button>
       </form>
     </main>

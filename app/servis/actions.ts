@@ -4,10 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { EstadoCobro } from "../../components/cobro-servis";
 import { esUuid } from "../../lib/busqueda";
+import { registrarConsentimientoWhatsapp } from "../../lib/consentimiento";
 import { esMedio } from "../../lib/medios";
 import { cobrarYEntregar } from "../../lib/pagos";
 import { validarItems } from "../../lib/presupuesto-formulario";
-import { ServisRechazadoError, ingresarServis } from "../../lib/servis";
+import { ServisRechazadoError, ingresarServis, obtenerServis } from "../../lib/servis";
 import { validarIngreso, type EstadoIngreso } from "../../lib/servis-formulario";
 import {
   agregarItem,
@@ -159,4 +160,12 @@ export async function cobrarDesdeFormulario(
   }
   revalidatePath(`/servis/${servisId}`);
   return { error: null, medio: "" };
+}
+
+export async function registrarConsentimiento(formData: FormData): Promise<void> {
+  await exigirEmpleado();
+  const servis = await obtenerServis(formData.get("servis_id"));
+  if (!servis) return;
+  await registrarConsentimientoWhatsapp(servis.clienteId);
+  revalidatePath(`/servis/${servis.id}`);
 }

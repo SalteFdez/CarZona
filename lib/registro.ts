@@ -7,6 +7,7 @@ export type DatosRegistro = {
   marca: string;
   modelo: string;
   consentimiento: boolean;
+  consentimientoWhatsapp?: boolean;
 };
 
 export type Confirmacion = {
@@ -27,6 +28,7 @@ export async function registrarClienteYVehiculo(
     p_marca: datos.marca,
     p_modelo: datos.modelo,
     p_consentimiento: datos.consentimiento,
+    p_consentimiento_whatsapp: datos.consentimientoWhatsapp ?? false,
   });
   if (error) {
     if (error.code === "23505") throw new PatenteRepetidaError(error.message);

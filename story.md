@@ -15,6 +15,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 3 | Dar acceso a cada empleado | Terminada | 2026-12-30 |
 | 4 | Ingresar un vehículo a servis | Terminada | 2026-12-30 |
 | 5 | Seguir los servis en curso | Terminada | 2026-12-30 |
+| 6 | Avisar por WhatsApp | Terminada | 2026-12-30 |
 | 7 | Cobrar y entregar | Terminada | 2026-12-30 |
 | 8 | Vender productos sueltos | Terminada | 2026-12-30 |
 | 9 | Consultar el expediente de un cliente | Terminada | 2026-12-30 |
@@ -250,3 +251,25 @@ Como admin, quiero generar el comprobante X en PDF o marcar que el servis o la v
 ### Fuera de alcance
 
 - Emitir la factura en ARCA y anotar que ya se hizo.
+
+---
+
+## #6 Avisar por WhatsApp
+
+Como empleado, quiero avisarle al cliente por WhatsApp con un mensaje ya escrito, para que venga a retirar la unidad.
+
+### Criterios de aceptación
+
+- [x] Dado un servis listo y un cliente que aceptó recibir avisos, cuando abro el servis, entonces veo el mensaje con nombre, vehículo, patente y total, y un botón que abre su chat.
+- [x] Dado un cliente que no lo aceptó, cuando abro el servis, entonces no hay enlace y puedo registrar su consentimiento ahí mismo.
+- [x] Dado un teléfono que no se entiende con seguridad, cuando quiero avisar, entonces veo una advertencia en vez de abrir un chat equivocado.
+
+### Decisiones
+
+- **Envío:** lo manda el empleado a mano desde su WhatsApp; no hay envío automático.
+- **Consentimiento:** opcional y separado del de guardar los datos, con fecha y hora.
+- **Teléfono:** se convierte solo al formato internacional, con o sin 0, 15 o +54.
+
+### Fuera de alcance
+
+- Retirar el consentimiento y corregir el teléfono desde la app.

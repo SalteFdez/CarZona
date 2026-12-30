@@ -59,6 +59,7 @@ describe("FormularioRegistro", () => {
         marca: String(formData.get("marca") ?? ""),
         modelo: String(formData.get("modelo") ?? ""),
         consentimiento: formData.get("consentimiento") === "on",
+        consentimientoWhatsapp: false,
       },
     }));
     render(<FormularioRegistro accion={accion} />);

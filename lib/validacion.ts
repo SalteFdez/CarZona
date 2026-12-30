@@ -7,6 +7,7 @@ export type Valores = {
   marca: string;
   modelo: string;
   consentimiento: boolean;
+  consentimientoWhatsapp: boolean;
 };
 
 export type Campo = keyof Valores;
@@ -26,6 +27,7 @@ export const VALORES_VACIOS: Valores = {
   marca: "",
   modelo: "",
   consentimiento: false,
+  consentimientoWhatsapp: false,
 };
 
 export const ESTADO_INICIAL: EstadoRegistro = {

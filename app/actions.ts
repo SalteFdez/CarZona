@@ -25,6 +25,7 @@ function leerValores(formData: FormData): Valores {
     marca: texto(formData, "marca"),
     modelo: texto(formData, "modelo"),
     consentimiento: formData.get("consentimiento") === "on",
+    consentimientoWhatsapp: formData.get("consentimiento_whatsapp") === "on",
   };
 }
 
@@ -47,6 +48,7 @@ export async function registrarDesdeFormulario(
       marca: valores.marca.trim(),
       modelo: valores.modelo.trim(),
       consentimiento: valores.consentimiento,
+      consentimientoWhatsapp: valores.consentimientoWhatsapp,
     });
     return { confirmacion, errores: {}, valores: VALORES_VACIOS };
   } catch (error) {
