@@ -20,6 +20,13 @@ export default async function PaginaPresupuesto({
     <main>
       <h1>Presupuesto</h1>
       <DetallePresupuesto presupuesto={presupuesto} />
+      <Link
+        className="boton"
+        href={`/servis/nuevo?cliente=${presupuesto.clienteId}&vehiculo=${presupuesto.vehiculoId}&presupuesto=${presupuesto.id}`}
+        prefetch={false}
+      >
+        Ingresar a servis
+      </Link>
       <Link href="/presupuestos">Ver todos los presupuestos</Link>
     </main>
   );

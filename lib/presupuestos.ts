@@ -5,6 +5,8 @@ import { supabase } from "./supabase";
 export type ResumenPresupuesto = {
   id: string;
   creadoEl: string;
+  clienteId: string;
+  vehiculoId: string;
   clienteNombre: string;
   patente: string;
   marca: string;
@@ -25,11 +27,13 @@ export type DetallePresupuesto = ResumenPresupuesto & {
 // La base lo rechaza cuando el vehículo no está vinculado al cliente (CZ001).
 export class VehiculoAjenoError extends Error {}
 
-const COLUMNAS = "id, created_at, cliente_nombre, patente, marca, modelo, total";
+const COLUMNAS = "id, created_at, cliente_id, vehiculo_id, cliente_nombre, patente, marca, modelo, total";
 
 type FilaResumen = {
   id: string;
   created_at: string;
+  cliente_id: string;
+  vehiculo_id: string;
   cliente_nombre: string;
   patente: string;
   marca: string;
@@ -41,6 +45,8 @@ function aResumen(fila: FilaResumen): ResumenPresupuesto {
   return {
     id: fila.id,
     creadoEl: fila.created_at,
+    clienteId: fila.cliente_id,
+    vehiculoId: fila.vehiculo_id,
     clienteNombre: fila.cliente_nombre,
     patente: fila.patente,
     marca: fila.marca,

@@ -13,6 +13,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 1 | Registrar cliente y vehículo con consentimiento | Terminada | 2026-12-30 |
 | 2 | Armar el presupuesto de un servis | Terminada | 2026-12-30 |
 | 3 | Dar acceso a cada empleado | Terminada | 2026-12-30 |
+| 4 | Ingresar un vehículo a servis | Terminada | 2026-12-30 |
 
 ---
 
@@ -101,3 +102,26 @@ Como empleado, quiero armar el presupuesto de un servis, para que el cliente sep
 ### Fuera de alcance
 
 - Editar un presupuesto guardado, vencimiento y PDF.
+
+---
+
+## #4 Ingresar un vehículo a servis
+
+Como empleado, quiero ingresar un vehículo a servis, con o sin presupuesto previo, indicando mecánico y demora estimada, para decirle al cliente cuándo va a estar listo.
+
+### Criterios de aceptación
+
+- [x] Dado un vehículo registrado, cuando lo ingreso con mecánico y fecha y hora estimadas, entonces veo su ficha con cuándo va a estar listo.
+- [x] Dado un presupuesto de ese cliente y vehículo, cuando lo elijo al ingresar, entonces sus ítems y precios pasan al servis y no se puede volver a usar.
+- [x] Dado un vehículo que ya está en el taller, cuando intento ingresarlo otra vez, entonces no se duplica y veo un aviso.
+
+### Decisiones
+
+- **Demora:** se carga como fecha y hora en que va a estar listo, en hora de Argentina.
+- **Mecánico:** cualquier persona con acceso activo, incluido el admin.
+- **Ítems copiados:** los que dicen "filtro" entran como filtro; el resto, como mantenimiento.
+- **Estados:** en curso, listo para retirar y entregado.
+
+### Fuera de alcance
+
+- Cambiar el mecánico o la hora estimada después de ingresar.
