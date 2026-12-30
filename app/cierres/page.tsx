@@ -19,6 +19,7 @@ export default async function PaginaCierres({
   const cierre = await cierreTaller(periodo);
   const { totales } = cierre;
   const avisos = avisosDeCaja(cierre);
+  const parametros = `tipo=${periodo.tipo}&dia=${periodo.dia}`;
 
   return (
     <main>
@@ -51,6 +52,7 @@ export default async function PaginaCierres({
           <Link href="/caja">Revisar la caja</Link>
         </section>
       ) : null}
+      <Link href={`/cierres/empleados?${parametros}`}>Ver por empleado</Link>
     </main>
   );
 }

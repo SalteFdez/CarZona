@@ -23,6 +23,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 11 | Registrar gastos y pagos a empleados | Terminada | 2026-12-30 |
 | 12 | Cerrar la caja del día | Terminada | 2026-12-30 |
 | 13 | Ver los cierres del taller | Terminada | 2026-12-30 |
+| 14 | Ver los cierres de cada empleado | Terminada | 2026-12-30 |
 
 ---
 
@@ -311,3 +312,19 @@ Como admin, quiero ver los cierres semanal, mensual y anual del taller, para sab
 
 - **Origen:** se calcula de los movimientos, no de los cierres guardados, así que incluye los días sin cerrar.
 - **Semana:** de lunes a domingo.
+
+---
+
+## #14 Ver los cierres de cada empleado
+
+Como admin, quiero ver los cierres semanal, mensual y anual de cada empleado, para comparar lo que cuesta con lo que facturan sus servis.
+
+### Criterios de aceptación
+
+- [x] Dado un período, cuando abro los cierres por empleado, entonces veo de cada uno lo que facturaron sus servis, lo que se le pagó y la diferencia.
+- [x] Dado un empleado sin acceso, cuando tuvo movimientos en el período, entonces también aparece.
+- [x] Dado un pago anulado, cuando veo el período, entonces no suma.
+
+### Decisiones
+
+- **Facturado:** los servis donde es el mecánico, por fecha de cobro. Las ventas de mostrador no cuentan.
