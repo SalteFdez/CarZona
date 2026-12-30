@@ -1,10 +1,18 @@
 // @vitest-environment jsdom
 import { createClient } from "@supabase/supabase-js";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { registrarDesdeFormulario } from "../app/actions";
 import { FormularioRegistro } from "../components/formulario-registro";
 import { registrarClienteYVehiculo } from "../lib/registro";
+
+vi.mock("../lib/sesion", () => ({
+  exigirEmpleado: async () => ({
+    empleadoId: "00000000-0000-0000-0000-000000000000",
+    nombre: "Empleado de prueba",
+    rol: "empleado",
+  }),
+}));
 
 const supabase = createClient(
   process.env.SUPABASE_URL!,

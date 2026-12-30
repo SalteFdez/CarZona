@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { supabase } from "./supabase";
 
 export type DatosRegistro = {
   nombre: string;
@@ -16,11 +16,6 @@ export type Confirmacion = {
 
 // Lo lanza el servicio cuando la base rechaza la patente por su restricción única (23505).
 export class PatenteRepetidaError extends Error {}
-
-const supabase = createClient(
-  process.env.SUPABASE_URL!,
-  process.env.SUPABASE_SECRET_KEY!,
-);
 
 export async function registrarClienteYVehiculo(
   datos: DatosRegistro,

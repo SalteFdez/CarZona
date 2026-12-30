@@ -11,6 +11,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | # | Historia | Estado | Terminada |
 |---|----------|--------|-----------|
 | 1 | Registrar cliente y vehículo con consentimiento | Terminada | 2026-12-30 |
+| 3 | Dar acceso a cada empleado | Terminada | 2026-12-30 |
 
 ---
 
@@ -53,3 +54,26 @@ Como empleado, quiero registrar a un cliente y su vehículo con su consentimient
 ### Sugerencias
 
 - Hacer la #3 antes de cargar datos reales: esta historia guarda datos personales y todavía no hay login.
+
+---
+
+## #3 Dar acceso a cada empleado
+
+Como admin, quiero darle acceso a cada empleado, para que trabaje en el sistema sin ver costos ni métricas.
+
+### Criterios de aceptación
+
+- [x] Dado que soy admin, cuando cargo nombre, email, contraseña inicial y rol, entonces esa persona puede ingresar con su propio acceso.
+- [x] Dado que soy empleado o no ingresé, cuando intento abrir o ejecutar algo del admin, entonces el sistema no me deja.
+- [x] Dado que desactivo a un empleado, cuando intenta seguir usando el sistema, entonces pierde el acceso en el momento, aunque tenga la sesión abierta.
+
+### Decisiones
+
+- **Ingreso:** email y contraseña con Supabase Auth. Sin registro público. La sesión va en cookies que el navegador no puede leer.
+- **Permisos:** cada página y cada acción revisa el rol y si está activo en la base, en cada pedido. Los datos siguen cerrados para la clave pública.
+- **Baja:** se desactiva, no se borra, para conservar su historial. Un admin no puede desactivarse a sí mismo, así que siempre queda uno.
+- **Primer admin:** se crea con `npm run crear-admin`; los demás, desde la pantalla Empleados.
+
+### Fuera de alcance
+
+- Cambiar o recuperar la contraseña desde la app.

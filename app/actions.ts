@@ -4,6 +4,7 @@ import {
   PatenteRepetidaError,
   registrarClienteYVehiculo,
 } from "../lib/registro";
+import { exigirEmpleado } from "../lib/sesion";
 import {
   VALORES_VACIOS,
   normalizarPatente,
@@ -31,6 +32,7 @@ export async function registrarDesdeFormulario(
   _previo: EstadoRegistro,
   formData: FormData,
 ): Promise<EstadoRegistro> {
+  await exigirEmpleado();
   const valores = leerValores(formData);
   const errores = validarRegistro(valores);
   if (Object.keys(errores).length > 0) {

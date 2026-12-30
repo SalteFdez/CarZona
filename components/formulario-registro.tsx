@@ -1,10 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
+import { CampoTexto } from "./campo-texto";
 import { Confirmacion } from "./confirmacion";
 import {
   ESTADO_INICIAL,
-  type Campo,
   type EstadoRegistro,
 } from "../lib/validacion";
 
@@ -12,43 +12,6 @@ export type AccionRegistro = (
   previo: EstadoRegistro,
   formData: FormData,
 ) => Promise<EstadoRegistro>;
-
-function CampoTexto({
-  id,
-  etiqueta,
-  tipo = "text",
-  autoComplete,
-  valor,
-  error,
-}: {
-  id: Campo;
-  etiqueta: string;
-  tipo?: "text" | "tel";
-  autoComplete?: string;
-  valor: string;
-  error?: string;
-}) {
-  const idError = `error-${id}`;
-  return (
-    <div className="campo">
-      <label htmlFor={id}>{etiqueta}</label>
-      <input
-        id={id}
-        name={id}
-        type={tipo}
-        autoComplete={autoComplete}
-        defaultValue={valor}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? idError : undefined}
-      />
-      {error ? (
-        <p id={idError} className="error">
-          {error}
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 export function FormularioRegistro({ accion }: { accion: AccionRegistro }) {
   const [estado, enviar] = useActionState(accion, ESTADO_INICIAL);
