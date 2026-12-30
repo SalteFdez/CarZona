@@ -5,6 +5,7 @@ import type { Sesion } from "../lib/sesion";
 const ENLACES: { href: string; texto: string; soloAdmin?: boolean }[] = [
   { href: "/", texto: "Registrar cliente" },
   { href: "/presupuestos", texto: "Presupuestos" },
+  { href: "/servis", texto: "Servis en curso" },
   { href: "/servis/nuevo", texto: "Ingresar a servis" },
   { href: "/empleados", texto: "Empleados", soloAdmin: true },
 ];

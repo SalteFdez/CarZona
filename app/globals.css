@@ -255,3 +255,18 @@ button:disabled {
 .buscador {
   margin-bottom: 16px;
 }
+
+.trabajos form {
+  padding: 0;
+}
+
+.trabajos .acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.trabajos > form {
+  margin-bottom: 16px;
+}

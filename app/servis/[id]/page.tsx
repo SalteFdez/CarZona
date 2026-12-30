@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FichaServis } from "../../../components/ficha-servis";
-import { formatearPesos } from "../../../lib/dinero";
+import { TrabajosServis } from "../../../components/trabajos-servis";
 import { obtenerServis } from "../../../lib/servis";
 import { exigirEmpleado } from "../../../lib/sesion";
+import { agregarItemDesdeFormulario, cambiarServis } from "../actions";
 
 export const metadata = { title: "Servis" };
 
@@ -19,21 +21,12 @@ export default async function PaginaServis({
     <main>
       <h1>Servis</h1>
       <FichaServis servis={servis} />
-      {servis.detalle.length > 0 ? (
-        <section className="tarjeta">
-          <ul className="detalle-items" aria-label="Trabajos">
-            {servis.detalle.map((item) => (
-              <li key={item.id}>
-                <span>{item.descripcion}</span>
-                <span>{formatearPesos(item.subtotal)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="total">
-            Total: <strong>{formatearPesos(servis.total)}</strong>
-          </p>
-        </section>
-      ) : null}
+      <TrabajosServis
+        servis={servis}
+        cambiar={cambiarServis}
+        agregar={agregarItemDesdeFormulario}
+      />
+      <Link href="/servis">Ver servis en curso</Link>
     </main>
   );
 }

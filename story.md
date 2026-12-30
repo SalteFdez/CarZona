@@ -14,6 +14,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 2 | Armar el presupuesto de un servis | Terminada | 2026-12-30 |
 | 3 | Dar acceso a cada empleado | Terminada | 2026-12-30 |
 | 4 | Ingresar un vehículo a servis | Terminada | 2026-12-30 |
+| 5 | Seguir los servis en curso | Terminada | 2026-12-30 |
 
 ---
 
@@ -125,3 +126,24 @@ Como empleado, quiero ingresar un vehículo a servis, con o sin presupuesto prev
 ### Fuera de alcance
 
 - Cambiar el mecánico o la hora estimada después de ingresar.
+
+---
+
+## #5 Seguir los servis en curso
+
+Como empleado, quiero ver los servis en curso y registrar el mantenimiento y los filtros cambiados hasta terminarlos, para saber qué falta y qué está listo.
+
+### Criterios de aceptación
+
+- [x] Dado que hay vehículos en el taller, cuando abro Servis en curso, entonces veo cuántos trabajos faltan en cada uno, cuáles están atrasados y cuáles están listos para retirar.
+- [x] Dado un servis en curso, cuando agrego un trabajo o un filtro y lo marco como hecho, entonces queda registrado y se actualiza el total.
+- [x] Dado un servis con trabajos pendientes o sin trabajos, cuando intento terminarlo, entonces no me deja y veo por qué.
+
+### Decisiones
+
+- **Terminado:** no se modifica más. Si hubo un error, se vuelve a "en curso" mientras no se haya entregado.
+- **Precio:** se carga con cada trabajo; el total es la suma.
+
+### Fuera de alcance
+
+- Corregir un trabajo cargado: se quita y se vuelve a agregar.

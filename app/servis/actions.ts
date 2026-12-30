@@ -1,9 +1,19 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { esUuid } from "../../lib/busqueda";
+import { validarItems } from "../../lib/presupuesto-formulario";
 import { ServisRechazadoError, ingresarServis } from "../../lib/servis";
 import { validarIngreso, type EstadoIngreso } from "../../lib/servis-formulario";
+import {
+  agregarItem,
+  marcarItem,
+  quitarItem,
+  reabrirServis,
+  terminarServis,
+  type EstadoItem,
+} from "../../lib/servis-trabajo";
 import { exigirEmpleado } from "../../lib/sesion";
 
 export async function ingresarDesdeFormulario(
@@ -49,4 +59,71 @@ export async function ingresarDesdeFormulario(
     throw error;
   }
   redirect(`/servis/${id}`);
+}
+
+const DATOS_INVALIDOS = "No pudimos leer los datos. Actualizá la página.";
+
+// Botones de la ficha: hecho, pendiente, quitar, terminar y reabrir. Devuelve el aviso si se rechaza.
+export async function cambiarServis(
+  _previo: string | null,
+  formData: FormData,
+): Promise<string | null> {
+  await exigirEmpleado();
+  const servisId = formData.get("servis_id");
+  const itemId = formData.get("item_id");
+  const accion = formData.get("accion");
+  if (!esUuid(servisId)) return DATOS_INVALIDOS;
+
+  try {
+    if (accion === "terminar") await terminarServis(servisId);
+    else if (accion === "reabrir") await reabrirServis(servisId);
+    else if (!esUuid(itemId)) return DATOS_INVALIDOS;
+    else if (accion === "hecho") await marcarItem(servisId, itemId, true);
+    else if (accion === "pendiente") await marcarItem(servisId, itemId, false);
+    else if (accion === "quitar") await quitarItem(servisId, itemId);
+    else return DATOS_INVALIDOS;
+  } catch (error) {
+    if (error instanceof ServisRechazadoError) return error.message;
+    throw error;
+  }
+  revalidatePath(`/servis/${servisId}`);
+  return null;
+}
+
+export async function agregarItemDesdeFormulario(
+  _previo: EstadoItem,
+  formData: FormData,
+): Promise<EstadoItem> {
+  await exigirEmpleado();
+  const texto = (campo: string) => String(formData.get(campo) ?? "");
+  const valores = {
+    tipo: texto("tipo"),
+    descripcion: texto("descripcion"),
+    cantidad: texto("cantidad"),
+    precio: texto("precio"),
+  };
+  const servisId = formData.get("servis_id");
+  const { tipo } = valores;
+  if (!esUuid(servisId) || (tipo !== "mantenimiento" && tipo !== "filtro")) {
+    return { error: DATOS_INVALIDOS, errores: {}, valores };
+  }
+  const { items, erroresItems } = validarItems([{ clave: "nuevo", ...valores }]);
+  if (erroresItems.nuevo) {
+    return { error: null, errores: erroresItems.nuevo, valores };
+  }
+
+  try {
+    await agregarItem(servisId, tipo, items[0]);
+  } catch (error) {
+    if (error instanceof ServisRechazadoError) {
+      return { error: error.message, errores: {}, valores };
+    }
+    throw error;
+  }
+  revalidatePath(`/servis/${servisId}`);
+  return {
+    error: null,
+    errores: {},
+    valores: { tipo, descripcion: "", cantidad: "1", precio: "" },
+  };
 }
