@@ -130,10 +130,27 @@ button:disabled {
   padding: 8px 16px;
 }
 
-.navegacion nav {
+.menu summary {
   display: flex;
-  gap: 4px 16px;
-  overflow-x: auto;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu summary::before {
+  content: "☰";
+  margin-right: 8px;
+}
+
+.navegacion nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0 16px;
+}
+
+.navegacion a[aria-current] {
+  color: #1a1a1a;
 }
 
 .navegacion a {

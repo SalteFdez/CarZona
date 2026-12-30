@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Sesion } from "../lib/sesion";
+import { Menu } from "./menu";
 
 // Los enlaces de admin se ocultan por comodidad; el permiso lo controla cada página con su guard.
 const ENLACES: { href: string; texto: string; soloAdmin?: boolean }[] = [
@@ -26,13 +26,7 @@ export function Navegacion({
   );
   return (
     <header className="navegacion">
-      <nav aria-label="Principal">
-        {visibles.map((enlace) => (
-          <Link key={enlace.href} href={enlace.href}>
-            {enlace.texto}
-          </Link>
-        ))}
-      </nav>
+      <Menu enlaces={visibles.map(({ href, texto }) => ({ href, texto }))} />
       <form action={salir}>
         <span>{sesion.nombre}</span>
         <button type="submit" className="secundario">
