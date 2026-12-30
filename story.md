@@ -22,6 +22,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 10 | Generar comprobantes | Terminada | 2026-12-30 |
 | 11 | Registrar gastos y pagos a empleados | Terminada | 2026-12-30 |
 | 12 | Cerrar la caja del día | Terminada | 2026-12-30 |
+| 13 | Ver los cierres del taller | Terminada | 2026-12-30 |
 
 ---
 
@@ -293,3 +294,20 @@ Como admin, quiero hacer el cierre de caja diario, para controlar lo que entró 
 - **Un cierre por día:** volver a cerrar reemplaza al anterior, sin historial. No se cierran días futuros.
 - **No bloquea:** se puede seguir cobrando después del cierre; el sistema avisa.
 - **Pendientes:** se listan los días anteriores a hoy sin cerrar o que cambiaron.
+
+---
+
+## #13 Ver los cierres del taller
+
+Como admin, quiero ver los cierres semanal, mensual y anual del taller, para saber cuánto entró, cuánto se gastó y cuánto quedó.
+
+### Criterios de aceptación
+
+- [x] Dado un período (semana, mes o año), cuando lo abro, entonces veo lo que entró por servis y ventas, lo que se gastó y lo que quedó.
+- [x] Dado un período, cuando toco anterior o siguiente, entonces paso al período vecino sin llegar a fechas futuras.
+- [x] Dado que hay días sin cierre de caja o que cambiaron después, cuando veo el período, entonces me avisa cuántos son.
+
+### Decisiones
+
+- **Origen:** se calcula de los movimientos, no de los cierres guardados, así que incluye los días sin cerrar.
+- **Semana:** de lunes a domingo.

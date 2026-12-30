@@ -10,6 +10,7 @@ const ENLACES: { href: string; texto: string; soloAdmin?: boolean }[] = [
   { href: "/ventas", texto: "Ventas" },
   { href: "/gastos", texto: "Gastos", soloAdmin: true },
   { href: "/caja", texto: "Caja", soloAdmin: true },
+  { href: "/cierres", texto: "Cierres", soloAdmin: true },
   { href: "/clientes", texto: "Clientes" },
   { href: "/comprobantes", texto: "Comprobantes", soloAdmin: true },
   { href: "/empleados", texto: "Empleados", soloAdmin: true },
