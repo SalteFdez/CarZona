@@ -1,0 +1,105 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1a1a1a;
+  background: #f4f5f7;
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 8px 0 20px;
+}
+
+form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  font-size: 16px;
+  padding: 12px;
+  border: 1px solid #6b7280;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.consentimiento {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 8px 0 24px;
+  font-weight: 400;
+}
+
+.consentimiento input {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+button {
+  width: 100%;
+  min-height: 52px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #fff;
+  cursor: pointer;
+}
+
+.confirmacion {
+  border: 2px solid #15803d;
+  background: #dcfce7;
+  color: #14532d;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.confirmacion h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.confirmacion p {
+  margin: 4px 0;
+}
