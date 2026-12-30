@@ -16,6 +16,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 4 | Ingresar un vehículo a servis | Terminada | 2026-12-30 |
 | 5 | Seguir los servis en curso | Terminada | 2026-12-30 |
 | 8 | Vender productos sueltos | Terminada | 2026-12-30 |
+| 11 | Registrar gastos y pagos a empleados | Terminada | 2026-12-30 |
 
 ---
 
@@ -169,3 +170,21 @@ Como empleado, quiero vender productos sueltos sin un servis, para cobrar las ve
 ### Fuera de alcance
 
 - Anular una venta mal cargada.
+
+---
+
+## #11 Registrar gastos y pagos a empleados
+
+Como admin, quiero registrar los gastos del taller y los pagos a cada empleado, para conocer mis costos reales.
+
+### Criterios de aceptación
+
+- [x] Dado que soy admin, cuando cargo un gasto o un pago a un empleado, entonces aparece en su mes y suma al total.
+- [x] Dado un registro cargado por error, cuando lo anulo, entonces queda visible como anulado y deja de sumar.
+- [x] Dado que no soy admin, cuando intento entrar a gastos o enviar una de sus acciones, entonces se rechaza y no cambia nada.
+
+### Decisiones
+
+- **Pagos:** sueldo, jornal o adelanto. Se le puede pagar a alguien que ya no tiene acceso.
+- **Fecha:** no puede ser futura, según el día de Argentina.
+- **Anulación:** pide confirmación, guarda quién y cuándo, y no se deshace.

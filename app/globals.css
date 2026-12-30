@@ -270,3 +270,24 @@ button:disabled {
 .trabajos > form {
   margin-bottom: 16px;
 }
+
+.desplegable {
+  margin-bottom: 16px;
+}
+
+.desplegable summary {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-weight: 700;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+.desplegable form {
+  margin-top: 8px;
+}
+
+.anulado strong {
+  text-decoration: line-through;
+}
