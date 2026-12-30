@@ -65,6 +65,9 @@ export default async function PaginaCaja({
             {formatearFechaYHora(cierre.cerradoEl)}
             {cierre.cerradoPor ? ` · ${cierre.cerradoPor}` : ""}
           </p>
+          <a href={`/caja/pdf?dia=${dia}`} target="_blank">
+            Descargar PDF
+          </a>
         </section>
       ) : null}
 

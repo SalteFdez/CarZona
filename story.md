@@ -24,6 +24,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 12 | Cerrar la caja del día | Terminada | 2026-12-30 |
 | 13 | Ver los cierres del taller | Terminada | 2026-12-30 |
 | 14 | Ver los cierres de cada empleado | Terminada | 2026-12-30 |
+| 15 | Descargar los cierres en PDF | Terminada | 2026-12-30 |
 
 ---
 
@@ -328,3 +329,20 @@ Como admin, quiero ver los cierres semanal, mensual y anual de cada empleado, pa
 ### Decisiones
 
 - **Facturado:** los servis donde es el mecánico, por fecha de cobro. Las ventas de mostrador no cuentan.
+
+---
+
+## #15 Descargar los cierres en PDF
+
+Como admin, quiero descargar los cierres y las métricas en PDF, para guardarlos o pasárselos al contador.
+
+### Criterios de aceptación
+
+- [x] Dado un día cerrado, cuando descargo su PDF, entonces tiene los totales guardados, el efectivo esperado, el contado y la diferencia.
+- [x] Dado un período del taller o por empleado, cuando descargo su PDF, entonces tiene los mismos números que la pantalla.
+- [x] Dado que no soy admin, cuando intento abrir un PDF, entonces el sistema no me deja.
+
+### Decisiones
+
+- **Métricas:** son los cierres del taller y por empleado; no hay otra pantalla de métricas.
+- **Avisos:** el PDF dice si el período no terminó o si algo cambió después del cierre.

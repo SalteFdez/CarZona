@@ -52,6 +52,9 @@ export default async function PaginaCierres({
           <Link href="/caja">Revisar la caja</Link>
         </section>
       ) : null}
+      <a className="boton" href={`/cierres/pdf?${parametros}`} target="_blank">
+        Descargar PDF
+      </a>
       <Link href={`/cierres/empleados?${parametros}`}>Ver por empleado</Link>
     </main>
   );

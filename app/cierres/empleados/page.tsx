@@ -44,6 +44,9 @@ export default async function PaginaCierresEmpleados({
           <p className="total">Diferencia: {formatearPesos(empleado.diferencia)}</p>
         </section>
       ))}
+      <a className="boton" href={`/cierres/empleados/pdf?${parametros}`} target="_blank">
+        Descargar PDF
+      </a>
       <Link href={`/cierres?${parametros}`}>Ver el cierre del taller</Link>
     </main>
   );
