@@ -1,4 +1,7 @@
 import { supabase } from "./supabase";
+import { esUuid } from "./uuid";
+
+export { esUuid };
 
 export type VehiculoEncontrado = {
   clienteId: string;
@@ -9,13 +12,6 @@ export type VehiculoEncontrado = {
   marca: string;
   modelo: string;
 };
-
-export function esUuid(valor: unknown): valor is string {
-  return (
-    typeof valor === "string" &&
-    /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(valor)
-  );
-}
 
 // Busca por patente o nombre del cliente. Un vehículo con dos clientes aparece una vez por cada uno.
 export async function buscarVehiculos(

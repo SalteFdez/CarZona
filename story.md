@@ -15,6 +15,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 3 | Dar acceso a cada empleado | Terminada | 2026-12-30 |
 | 4 | Ingresar un vehículo a servis | Terminada | 2026-12-30 |
 | 5 | Seguir los servis en curso | Terminada | 2026-12-30 |
+| 8 | Vender productos sueltos | Terminada | 2026-12-30 |
 
 ---
 
@@ -147,3 +148,24 @@ Como empleado, quiero ver los servis en curso y registrar el mantenimiento y los
 ### Fuera de alcance
 
 - Corregir un trabajo cargado: se quita y se vuelve a agregar.
+
+---
+
+## #8 Vender productos sueltos
+
+Como empleado, quiero vender productos sueltos sin un servis, para cobrar las ventas de mostrador y que entren en la caja.
+
+### Criterios de aceptación
+
+- [x] Dado que un cliente compra en el mostrador, cuando cargo los productos, elijo el medio y cobro, entonces veo la venta con su total exacto y aparece en la lista.
+- [x] Dado un ítem o medio de pago inválido, cuando cobro, entonces no se registra nada y veo qué corregir sin perder lo cargado.
+- [x] Dado que el formulario se envía dos veces, cuando se procesa, entonces queda una sola venta.
+
+### Decisiones
+
+- **Medios de pago:** efectivo, transferencia o tarjeta.
+- **Sin cliente ni stock,** según los supuestos del backlog.
+
+### Fuera de alcance
+
+- Anular una venta mal cargada.

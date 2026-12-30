@@ -1,8 +1,6 @@
-import { formatearPesos } from "../lib/dinero";
 import { formatearFecha } from "../lib/fechas";
 import type { DetallePresupuesto as Datos } from "../lib/presupuestos";
-
-const cantidad = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
+import { ListaItems } from "./lista-items";
 
 export function DetallePresupuesto({ presupuesto }: { presupuesto: Datos }) {
   return (
@@ -17,25 +15,7 @@ export function DetallePresupuesto({ presupuesto }: { presupuesto: Datos }) {
         </strong>
       </p>
       <p>Fecha: {formatearFecha(presupuesto.creadoEl)}</p>
-
-      <ul className="detalle-items" aria-label="Ítems">
-        {presupuesto.items.map((item) => (
-          <li key={item.id}>
-            <span>
-              {item.descripcion}
-              <small>
-                {cantidad.format(item.cantidad)} ×{" "}
-                {formatearPesos(item.precioUnitario)}
-              </small>
-            </span>
-            <span>{formatearPesos(item.subtotal)}</span>
-          </li>
-        ))}
-      </ul>
-
-      <p className="total">
-        Total: <strong>{formatearPesos(presupuesto.total)}</strong>
-      </p>
+      <ListaItems items={presupuesto.items} total={presupuesto.total} />
     </section>
   );
 }
