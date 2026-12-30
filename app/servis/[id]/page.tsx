@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CobroServis } from "../../../components/cobro-servis";
+import { ComprobanteAdmin } from "../../../components/comprobante-admin";
 import { FichaServis } from "../../../components/ficha-servis";
 import { TrabajosServis } from "../../../components/trabajos-servis";
 import { formatearPesos } from "../../../lib/dinero";
@@ -22,7 +23,7 @@ export default async function PaginaServis({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await exigirEmpleado();
+  const sesion = await exigirEmpleado();
   const servis = await obtenerServis((await params).id);
   if (!servis) notFound();
 
@@ -47,6 +48,9 @@ export default async function PaginaServis({
           total={servis.total}
           accion={cobrarDesdeFormulario}
         />
+      ) : null}
+      {pago ? (
+        <ComprobanteAdmin sesion={sesion} operacion={{ servisId: servis.id }} />
       ) : null}
       <TrabajosServis
         servis={servis}

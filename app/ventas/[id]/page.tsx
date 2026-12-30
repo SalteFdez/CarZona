@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ComprobanteAdmin } from "../../../components/comprobante-admin";
 import { ListaItems } from "../../../components/lista-items";
 import { formatearFechaYHora } from "../../../lib/fechas";
 import { MEDIOS } from "../../../lib/medios";
@@ -13,7 +14,7 @@ export default async function PaginaVenta({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await exigirEmpleado();
+  const sesion = await exigirEmpleado();
   const { id } = await params;
   const venta = await obtenerVenta(id);
   if (!venta) notFound();
@@ -29,6 +30,7 @@ export default async function PaginaVenta({
         {venta.vendedorNombre ? <p>Vendió: {venta.vendedorNombre}</p> : null}
         <ListaItems items={venta.items} total={venta.total} />
       </section>
+      <ComprobanteAdmin sesion={sesion} operacion={{ ventaId: venta.id }} />
       <Link className="boton" href="/ventas/nueva" prefetch={false}>
         Nueva venta
       </Link>

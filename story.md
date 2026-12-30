@@ -18,6 +18,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 7 | Cobrar y entregar | Terminada | 2026-12-30 |
 | 8 | Vender productos sueltos | Terminada | 2026-12-30 |
 | 9 | Consultar el expediente de un cliente | Terminada | 2026-12-30 |
+| 10 | Generar comprobantes | Terminada | 2026-12-30 |
 | 11 | Registrar gastos y pagos a empleados | Terminada | 2026-12-30 |
 
 ---
@@ -227,3 +228,25 @@ Como empleado, quiero consultar el expediente de un cliente con sus vehículos y
 ### Fuera de alcance
 
 - Editar o borrar clientes, y agregarle otro vehículo a un cliente existente.
+
+---
+
+## #10 Generar comprobantes
+
+Como admin, quiero generar el comprobante X en PDF o marcar que el servis o la venta requiere factura de ARCA, para darle a cada cliente lo que corresponde.
+
+### Criterios de aceptación
+
+- [x] Dado un servis entregado o una venta, cuando genero el comprobante X, entonces queda numerado y puedo abrir su PDF.
+- [x] Dado un servis entregado o una venta, cuando marco que requiere factura de ARCA, entonces queda marcado y lo encuentro en Comprobantes.
+- [x] Dado que no soy admin, cuando intento generar o abrir un comprobante, entonces el sistema no me deja.
+
+### Decisiones
+
+- **Numeración:** corrida, sin huecos ni repetidos. Un comprobante por operación.
+- **Comprobante X:** dice "Documento no válido como factura".
+- **ARCA:** solo es una marca; la factura se emite por fuera. La marca se puede cambiar por una X, pero una X emitida no se cambia.
+
+### Fuera de alcance
+
+- Emitir la factura en ARCA y anotar que ya se hizo.
