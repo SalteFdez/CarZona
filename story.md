@@ -15,6 +15,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 3 | Dar acceso a cada empleado | Terminada | 2026-12-30 |
 | 4 | Ingresar un vehículo a servis | Terminada | 2026-12-30 |
 | 5 | Seguir los servis en curso | Terminada | 2026-12-30 |
+| 7 | Cobrar y entregar | Terminada | 2026-12-30 |
 | 8 | Vender productos sueltos | Terminada | 2026-12-30 |
 | 11 | Registrar gastos y pagos a empleados | Terminada | 2026-12-30 |
 
@@ -188,3 +189,24 @@ Como admin, quiero registrar los gastos del taller y los pagos a cada empleado, 
 - **Pagos:** sueldo, jornal o adelanto. Se le puede pagar a alguien que ya no tiene acceso.
 - **Fecha:** no puede ser futura, según el día de Argentina.
 - **Anulación:** pide confirmación, guarda quién y cuándo, y no se deshace.
+
+---
+
+## #7 Cobrar y entregar
+
+Como empleado, quiero cargar el pago y registrar la entrega, para cerrar el servis.
+
+### Criterios de aceptación
+
+- [x] Dado un servis listo para retirar, cuando elijo el medio de pago y confirmo, entonces queda cobrado por su total y entregado.
+- [x] Dado un servis sin terminar o ya cobrado, cuando intento cobrarlo, entonces no se registra nada y veo por qué.
+- [x] Dado que el total cambió mientras cobraba, cuando confirmo, entonces no se cobra y se me pide revisarlo.
+
+### Decisiones
+
+- **Un solo paso:** se cobra el total al retirar, con un único medio de pago, sin señas ni saldo.
+- **Después de entregado** no se modifica ni se reabre.
+
+### Fuera de alcance
+
+- Anular un cobro y dividirlo entre varios medios.

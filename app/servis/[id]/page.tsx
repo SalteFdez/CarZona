@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CobroServis } from "../../../components/cobro-servis";
 import { FichaServis } from "../../../components/ficha-servis";
 import { TrabajosServis } from "../../../components/trabajos-servis";
+import { formatearPesos } from "../../../lib/dinero";
+import { formatearFechaYHora } from "../../../lib/fechas";
+import { MEDIOS } from "../../../lib/medios";
+import { obtenerPago } from "../../../lib/pagos";
 import { obtenerServis } from "../../../lib/servis";
 import { exigirEmpleado } from "../../../lib/sesion";
-import { agregarItemDesdeFormulario, cambiarServis } from "../actions";
+import {
+  agregarItemDesdeFormulario,
+  cambiarServis,
+  cobrarDesdeFormulario,
+} from "../actions";
 
 export const metadata = { title: "Servis" };
 
@@ -17,10 +26,28 @@ export default async function PaginaServis({
   const servis = await obtenerServis((await params).id);
   if (!servis) notFound();
 
+  const pago = servis.estado === "entregado" ? await obtenerPago(servis.id) : null;
+
   return (
     <main>
       <h1>Servis</h1>
       <FichaServis servis={servis} />
+      {pago ? (
+        <section className="confirmacion">
+          <h2>Cobrado y entregado</h2>
+          <p>
+            <strong>{formatearPesos(pago.monto)}</strong> · {MEDIOS[pago.medio]}
+          </p>
+          <p>{formatearFechaYHora(pago.cobradoEl)}</p>
+        </section>
+      ) : null}
+      {servis.estado === "terminado" ? (
+        <CobroServis
+          servisId={servis.id}
+          total={servis.total}
+          accion={cobrarDesdeFormulario}
+        />
+      ) : null}
       <TrabajosServis
         servis={servis}
         cambiar={cambiarServis}

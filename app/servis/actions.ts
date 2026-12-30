@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import type { EstadoCobro } from "../../components/cobro-servis";
 import { esUuid } from "../../lib/busqueda";
+import { esMedio } from "../../lib/medios";
+import { cobrarYEntregar } from "../../lib/pagos";
 import { validarItems } from "../../lib/presupuesto-formulario";
 import { ServisRechazadoError, ingresarServis } from "../../lib/servis";
 import { validarIngreso, type EstadoIngreso } from "../../lib/servis-formulario";
@@ -126,4 +129,34 @@ export async function agregarItemDesdeFormulario(
     errores: {},
     valores: { tipo, descripcion: "", cantidad: "1", precio: "" },
   };
+}
+
+export async function cobrarDesdeFormulario(
+  _previo: EstadoCobro,
+  formData: FormData,
+): Promise<EstadoCobro> {
+  const sesion = await exigirEmpleado();
+  const servisId = formData.get("servis_id");
+  const total = String(formData.get("total") ?? "");
+  const medio = formData.get("medio");
+  if (!esMedio(medio)) return { error: "Elegí el medio de pago.", medio: "" };
+  if (!esUuid(servisId) || !/^\d+\.\d{2}$/.test(total)) {
+    return { error: DATOS_INVALIDOS, medio };
+  }
+
+  try {
+    await cobrarYEntregar({
+      servisId,
+      total,
+      medio,
+      cobradoPor: sesion.empleadoId,
+    });
+  } catch (error) {
+    if (error instanceof ServisRechazadoError) {
+      return { error: error.message, medio };
+    }
+    throw error;
+  }
+  revalidatePath(`/servis/${servisId}`);
+  return { error: null, medio: "" };
 }
