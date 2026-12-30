@@ -11,6 +11,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | # | Historia | Estado | Terminada |
 |---|----------|--------|-----------|
 | 1 | Registrar cliente y vehículo con consentimiento | Terminada | 2026-12-30 |
+| 2 | Armar el presupuesto de un servis | Terminada | 2026-12-30 |
 | 3 | Dar acceso a cada empleado | Terminada | 2026-12-30 |
 
 ---
@@ -77,3 +78,26 @@ Como admin, quiero darle acceso a cada empleado, para que trabaje en el sistema 
 ### Fuera de alcance
 
 - Cambiar o recuperar la contraseña desde la app.
+
+---
+
+## #2 Armar el presupuesto de un servis
+
+Como empleado, quiero armar el presupuesto de un servis, para que el cliente sepa cuánto cuesta antes de aceptar.
+
+### Criterios de aceptación
+
+- [x] Dado un vehículo registrado, cuando lo busco por patente o nombre del cliente, cargo ítems y guardo, entonces veo el detalle con cada subtotal y el total exacto.
+- [x] Dado un ítem incompleto o inválido, cuando guardo, entonces no se registra nada, veo el error en su campo y conservo lo cargado.
+- [x] Dado que no tengo sesión, cuando entro a presupuestos o envío el formulario, entonces se rechaza y no se guarda nada.
+
+### Decisiones
+
+- **Montos:** al estilo argentino (`1.500` es mil quinientos), con hasta 2 decimales. Cada línea se redondea y el total suma las líneas.
+- **Ítems:** precio 0 permitido; cantidad mayor a 0.
+- **Búsqueda:** ignora acentos y mayúsculas, hasta 20 resultados. La lista muestra los últimos 50 presupuestos.
+- **Historial:** un cliente o vehículo con presupuestos no se puede borrar.
+
+### Fuera de alcance
+
+- Editar un presupuesto guardado, vencimiento y PDF.
