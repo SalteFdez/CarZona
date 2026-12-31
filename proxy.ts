@@ -41,5 +41,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  // Afuera quedan solo archivos públicos: el navegador los pide sin sesión para instalar la app.
+  matcher: [
+    "/((?!_next/static|_next/image|iconos/|(?:favicon\\.ico|icon\\.png|apple-icon\\.png|manifest\\.webmanifest|sw\\.js|sin-conexion\\.html)$).*)",
+  ],
 };

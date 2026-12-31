@@ -25,6 +25,7 @@ Detalle y avance de las historias de [BACKLOG.md](BACKLOG.md).
 | 13 | Ver los cierres del taller | Terminada | 2026-12-30 |
 | 14 | Ver los cierres de cada empleado | Terminada | 2026-12-30 |
 | 15 | Descargar los cierres en PDF | Terminada | 2026-12-30 |
+| 16 | Instalar CarZona como app | Terminada | 2026-12-31 |
 
 ---
 
@@ -346,3 +347,24 @@ Como admin, quiero descargar los cierres y las métricas en PDF, para guardarlos
 
 - **Métricas:** son los cierres del taller y por empleado; no hay otra pantalla de métricas.
 - **Avisos:** el PDF dice si el período no terminó o si algo cambió después del cierre.
+
+---
+
+## #16 Instalar CarZona como app
+
+Como empleado, quiero instalar CarZona en el celular, para abrirlo desde la pantalla de inicio como una app más.
+
+### Criterios de aceptación
+
+- [x] Dado que abro CarZona en un navegador compatible, cuando elijo instalarla, entonces tiene su nombre e ícono y se abre a pantalla completa.
+- [x] Dado que no hay internet, cuando abro una página, entonces veo un aviso de "Sin conexión" y puedo reintentar.
+- [x] Dado que uso la app, cuando salgo de mi cuenta, entonces no quedan páginas ni datos de clientes guardados por la app en el celular.
+
+### Decisiones
+
+- **Sin modo offline:** hace falta internet para ver y guardar datos. Así no quedan datos personales en el teléfono ni se cobra dos veces al volver la señal.
+- **Instalación:** desde el menú del navegador, sin un botón propio. Requiere que el sitio esté publicado con HTTPS.
+
+### Fuera de alcance
+
+- Trabajar sin conexión y notificaciones push.

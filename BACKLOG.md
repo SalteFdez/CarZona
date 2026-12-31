@@ -25,6 +25,7 @@ Sistema de gestión de servis (mantenimiento y cambio de filtros) y venta de pro
 13. Como admin, quiero ver los cierres semanal, mensual y anual del taller, para saber cuánto entró, cuánto se gastó y cuánto quedó. Requiere: #12
 14. Como admin, quiero ver los cierres semanal, mensual y anual de cada empleado, para comparar lo que cuesta con lo que facturan sus servis. Requiere: #7, #11
 15. Como admin, quiero descargar los cierres y las métricas en PDF, para guardarlos o pasárselos al contador. Requiere: #13, #14
+16. Como empleado, quiero instalar CarZona en el celular, para abrirlo desde la pantalla de inicio como una app más. Requiere: #3
 
 ## Supuestos a confirmar con el cliente
 
